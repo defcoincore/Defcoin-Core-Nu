@@ -89,7 +89,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y \
             build-essential libtool autotools-dev automake pkg-config \
-            bsdmainutils curl git \
+            bsdmainutils curl git python3 \
             libssl-dev libevent-dev libboost-all-dev \
             libdb-dev libdb++-dev libsqlite3-dev \
             libminiupnpc-dev libzmq3-dev libfmt-dev \
@@ -103,6 +103,14 @@ jobs:
 
       - name: Build
         run: make -j$(nproc)
+
+      - name: Run tests
+        # Non-blocking until remaining upstream Litecoin mainnet test vectors
+        # (src/test/data/key_io_valid.json, src/test/pow_tests.cpp,
+        # test/util/data/*.json) are re-encoded for Defcoin mainnet params.
+        continue-on-error: true
+        run: |
+          make check
 
       - name: Package binaries
         run: |
