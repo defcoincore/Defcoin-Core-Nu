@@ -6,7 +6,9 @@ Defines shared MSVC toolset, output/intermediate folders, warning policy, and co
 
 ## Nu Risk
 
-- Uses Visual Studio toolset `v142`.
+- Defaults to Visual Studio toolset `v143`; an explicit `PlatformToolset` property overrides it.
+- When `vcpkg_installed` exists beside the solution (vcpkg manifest mode), its include and library folders are searched.
+- Include paths cover `src/libmw` and `src/secp256k1-zkp`; there is no plain `src/secp256k1` tree.
 - Shared `OutDir` and `IntDir` affect every project in the solution.
 - Common Windows system libraries are inherited by backend, wallet, and Qt targets.
 
