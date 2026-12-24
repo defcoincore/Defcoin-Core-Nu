@@ -143,6 +143,7 @@ Platform prerequisites are documented here:
 - [Unix Build Notes](source/doc/build-unix.md)
 - [Windows Build Notes](source/doc/build-windows.md)
 - [Defcoin Core Nu Technical Guide](source/doc/defcoin-core-nu-technical-guide.md)
+- [Documentation Index](source/doc/README.md) ([Magic Migration](source/doc/magic-migration.md) · [Mining & Pools](source/doc/mining-pools.md) · [Address Types](source/doc/address-types.md) · [Wallet Guide](source/doc/wallet-guide.md) · [FAQ](source/doc/faq.md) · [Community Links](source/doc/community.md))
 
 Release artifacts are attached to GitHub Releases rather than committed to
 source history.

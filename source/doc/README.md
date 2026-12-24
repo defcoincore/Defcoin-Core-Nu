@@ -14,7 +14,8 @@ Defcoin Core is the reference full node and wallet for the Defcoin network. It d
 default, stores the full blockchain, so the initial sync can take a while depending on your system
 and network connection.
 
-To download Defcoin Core, visit [defcoin.io](https://www.defcoin.io/).
+To download Defcoin Core Nu, visit the
+[GitHub Releases page](https://github.com/defcoincore/Defcoin-Core-Nu/releases).
 
 Running
 ---------------------
@@ -81,6 +82,14 @@ points, and contributor starting points.
 ### Resources
 * Discuss on GitHub: https://github.com/defcoincore/Defcoin-Core-Nu
 
+### Operator, Wallet, And User Guides
+- [Magic Byte Migration Runbook](magic-migration.md)
+- [Mining And Pool Operator Guide](mining-pools.md)
+- [Address Types And Wallet Formats](address-types.md)
+- [Wallet Guide](wallet-guide.md)
+- [FAQ And Troubleshooting](faq.md)
+- [Community And Verified Links](community.md)
+
 ### Miscellaneous
 - [Assets Attribution](assets-attribution.md) *(inherited — attribution list still upstream)*
 - [defcoin.conf Configuration File](bitcoin-conf.md)
@@ -120,6 +129,12 @@ Doc Status
 | `defcoin-nu-architecture.md` | Defcoin Nu current |
 | `changelog.md` | Defcoin Nu current |
 | `license-and-attribution-notices.md` | Defcoin Nu current |
+| `magic-migration.md` | Defcoin current (dual-magic & UA filter operator runbook) |
+| `mining-pools.md` | Defcoin current (Scrypt / GBT / no-MWEB pool guide) |
+| `address-types.md` | Defcoin current (Base58 / Bech32 / wallet formats) |
+| `wallet-guide.md` | Defcoin current (Nu + classic + CLI wallet & 1.x upgrade guide) |
+| `faq.md` | Defcoin current (mainnet + testnet troubleshooting FAQ) |
+| `community.md` | Defcoin current (verified links, explorers, seeds, pools) |
 | `init.md` | Defcoin current (rewritten for daemon / paths / user) |
 | `JSON-RPC-interface.md` | Defcoin current (rebranded binary names, updated ports) |
 | `REST-interface.md` | Defcoin current (rebranded, port/defcoin-conf reference) |
