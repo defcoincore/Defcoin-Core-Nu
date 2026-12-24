@@ -108,7 +108,12 @@ AC_DEFUN([AX_BOOST_SYSTEM],
 
             fi
             if test "x$ax_lib" = "x"; then
-                AC_MSG_ERROR(Could not find a version of the Boost::System library!)
+                AC_LANG_PUSH([C++])
+                AC_LINK_IFELSE([AC_LANG_PROGRAM([[@%:@include <boost/system/error_code.hpp>]],
+                    [[(void)boost::system::system_category();]])],
+                    [BOOST_SYSTEM_LIB=""; AC_SUBST(BOOST_SYSTEM_LIB) link_system="yes"],
+                    [AC_MSG_ERROR(Could not find a version of the Boost::System library!)])
+                AC_LANG_POP([C++])
             fi
 			if test "x$link_system" = "xno"; then
 				AC_MSG_ERROR(Could not link against $ax_lib !)

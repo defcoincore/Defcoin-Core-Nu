@@ -2095,7 +2095,7 @@ BOOST_AUTO_TEST_CASE(message_sign)
     const std::string message = "Trust no one";
 
     const std::string expected_signature =
-        "IC5ptVNBb5AbIQAISbQxPem7QY7F/pijKxOUXs8M62GFciVCLvhp9XM/j+3Fu+RKbuEOxtzvUSFcxLnD36FXYfU=";
+        "H3uRhdfDXK1mk8lObjAB0jK8FAd4VMKq3QZVtiYvqiJjesfMJDQFNnNmT04scRO/EySgk9/iOOEsSUMZpv0HTgQ=";
 
     CKey privkey;
     std::string generated_signature;
@@ -2135,38 +2135,48 @@ BOOST_AUTO_TEST_CASE(message_verify)
 
     BOOST_CHECK_EQUAL(
         MessageVerify(
-            "LVHp936YwkddZXGF41n1H3Jp4QQPyhyKEy",
+            "DFCxR5jNAWHrqikgcTnGYnQejKmRBaKwjP",
             "invalid signature, not in base64 encoding",
             "message should be irrelevant"),
         MessageVerificationResult::ERR_MALFORMED_SIGNATURE);
 
     BOOST_CHECK_EQUAL(
         MessageVerify(
-            "LVHp936YwkddZXGF41n1H3Jp4QQPyhyKEy",
+            "DFCxR5jNAWHrqikgcTnGYnQejKmRBaKwjP",
             "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
             "message should be irrelevant"),
         MessageVerificationResult::ERR_PUBKEY_NOT_RECOVERED);
 
     BOOST_CHECK_EQUAL(
         MessageVerify(
-            "LZEyQ5Kez1CnmCAehso3wqu2LH6ux251aL",
-            "IC5ptVNBb5AbIQAISbQxPem7QY7F/pijKxOUXs8M62GFciVCLvhp9XM/j+3Fu+RKbuEOxtzvUSFcxLnD36FXYfU=",
+            "DKA7g7xUCks23Pf6GKoKDazs1CTw7gGgbJ",
+            "H3uRhdfDXK1mk8lObjAB0jK8FAd4VMKq3QZVtiYvqiJjesfMJDQFNnNmT04scRO/EySgk9/iOOEsSUMZpv0HTgQ=",
             "I never signed this"),
         MessageVerificationResult::ERR_NOT_SIGNED);
 
     BOOST_CHECK_EQUAL(
         MessageVerify(
-            "LZEyQ5Kez1CnmCAehso3wqu2LH6ux251aL",
-            "IC5ptVNBb5AbIQAISbQxPem7QY7F/pijKxOUXs8M62GFciVCLvhp9XM/j+3Fu+RKbuEOxtzvUSFcxLnD36FXYfU=",
+            "DKA7g7xUCks23Pf6GKoKDazs1CTw7gGgbJ",
+            "H3uRhdfDXK1mk8lObjAB0jK8FAd4VMKq3QZVtiYvqiJjesfMJDQFNnNmT04scRO/EySgk9/iOOEsSUMZpv0HTgQ=",
             "Trust no one"),
         MessageVerificationResult::OK);
 
-    BOOST_CHECK_EQUAL(
-        MessageVerify(
-            "LZEyQ5Kez1CnmCAehso3wqu2LH6ux251aL",
-            "IGOL/Q+AYFyofBBNVQlmmU4T/WkPRRCwpRPPKi/pA3QsByrTB3ZfQpDK8QlpUCTCaRLOBxogWrL/4yOxFZU4xiE=",
-            "Trust me"),
-        MessageVerificationResult::OK);
+    // Also verify a second message signed with the same test key using Defcoin's message prefix.
+    {
+        const std::array<unsigned char, 32> privkey_bytes = {
+            0x93, 0xEA, 0xDA, 0x22, 0xE7, 0xEB, 0x2C, 0xDD,
+            0x17, 0x59, 0x07, 0x03, 0xBB, 0xA9, 0x46, 0xAE,
+            0xEA, 0xE0, 0xDE, 0xDF, 0x70, 0x2D, 0xA5, 0x5A,
+            0xA6, 0x09, 0xCE, 0x09, 0xD1, 0xA4, 0xF5, 0xCE
+        };
+        CKey privkey;
+        privkey.Set(privkey_bytes.begin(), privkey_bytes.end(), true);
+        std::string sig_trust_me;
+        BOOST_REQUIRE(MessageSign(privkey, "Trust me", sig_trust_me));
+        BOOST_CHECK_EQUAL(
+            MessageVerify("DKA7g7xUCks23Pf6GKoKDazs1CTw7gGgbJ", sig_trust_me, "Trust me"),
+            MessageVerificationResult::OK);
+    }
 }
 
 BOOST_AUTO_TEST_CASE(message_hash)

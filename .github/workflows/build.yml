@@ -105,12 +105,9 @@ jobs:
         run: make -j$(nproc)
 
       - name: Run tests
-        # Non-blocking until remaining upstream Litecoin mainnet test vectors
-        # (src/test/data/key_io_valid.json, src/test/pow_tests.cpp,
-        # test/util/data/*.json) are re-encoded for Defcoin mainnet params.
-        continue-on-error: true
         run: |
           make check
+          python3 test/functional/test_runner.py feature_help.py rpc_help.py feature_versionbits_warning.py
 
       - name: Package binaries
         run: |
