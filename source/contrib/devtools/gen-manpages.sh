@@ -5,10 +5,15 @@
 
 export LC_ALL=C
 TOPDIR=${TOPDIR:-$(git rev-parse --show-toplevel)}
-BUILDDIR=${BUILDDIR:-$TOPDIR}
+if [ -d "$TOPDIR/source/src" ]; then
+  BUILDDIR=${BUILDDIR:-$TOPDIR/source}
+  MANDIR=${MANDIR:-$TOPDIR/source/doc/man}
+else
+  BUILDDIR=${BUILDDIR:-$TOPDIR}
+  MANDIR=${MANDIR:-$TOPDIR/doc/man}
+fi
 
 BINDIR=${BINDIR:-$BUILDDIR/src}
-MANDIR=${MANDIR:-$TOPDIR/doc/man}
 
 DEFCOIND=${DEFCOIND:-$BINDIR/defcoind}
 DEFCOINCLI=${DEFCOINCLI:-$BINDIR/defcoin-cli}
@@ -18,8 +23,10 @@ DEFCOINQT=${DEFCOINQT:-$BINDIR/qt/defcoin-qt}
 
 [ ! -x $DEFCOIND ] && echo "$DEFCOIND not found or not executable." && exit 1
 
-# The autodetected version git tag can screw up manpage output a little bit
-read -r -a DTCVER <<< "$($DEFCOINCLI --version | head -n1 | awk -F'[ -]' '{ print $6, $7 }')"
+# Extract the version token after "version " (works for both "Defcoin Core" and "Defcoin Core Nu").
+RAW_VER="$($DEFCOINCLI --version | head -n1 | sed -n 's/.*version //p')"
+DTCVER=("${RAW_VER%%-*}" "${RAW_VER#*-}")
+[ "${DTCVER[0]}" = "${DTCVER[1]}" ] && DTCVER[1]=""
 
 # Create a footer file with copyright content.
 # This gets autodetected fine for defcoind if --version-string is not set,
@@ -29,8 +36,7 @@ $DEFCOIND --version | sed -n '1!p' >> footer.h2m
 
 for cmd in $DEFCOIND $DEFCOINCLI $DEFCOINTX $WALLET_TOOL $DEFCOINQT; do
   cmdname="${cmd##*/}"
-  help2man -N --version-string=${DTCVER[0]} --include=footer.h2m -o ${MANDIR}/${cmdname}.1 ${cmd}
-  sed -i "s/\\\-${DTCVER[1]}//g" ${MANDIR}/${cmdname}.1
+  help2man -N --version-string="${RAW_VER}" --include=footer.h2m -o "${MANDIR}/${cmdname}.1" "${cmd}"
 done
 
 rm -f footer.h2m
