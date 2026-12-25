@@ -462,8 +462,8 @@ QString sanitizedLanHostName(QString value)
     }
     value = value.trimmed();
     value.replace(QLatin1Char('.'), QLatin1Char('-'));
-    static const QRegularExpression valid(QStringLiteral(R"(^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$)"));
-    if (!valid.match(value).hasMatch()) return QString();
+    QRegExp valid(QStringLiteral("[A-Za-z0-9][A-Za-z0-9_.-]{0,62}"));
+    if (!valid.exactMatch(value)) return QString();
 
     const QString upper = value.toUpper();
     if (upper == QLatin1String("WORKGROUP") ||

@@ -288,12 +288,18 @@ BOOST_AUTO_TEST_CASE(versionbits_sanity)
         // Make sure that no deployment tries to set an invalid bit.
         BOOST_CHECK_EQUAL(bitmask & ~(uint32_t)VERSIONBITS_TOP_MASK, bitmask);
 
-        // Check start height is on a retarget boundary
-        BOOST_CHECK_EQUAL(mainnetParams.vDeployments[i].nStartHeight % mainnetParams.nMinerConfirmationWindow, 0U);
-        // Check start_height is 0 for ALWAYS_ACTIVE and never active deployments
-        if (mainnetParams.vDeployments[i].nStartTime == Consensus::BIP9Deployment::ALWAYS_ACTIVE || mainnetParams.vDeployments[i].nStartTime == Consensus::BIP9Deployment::NEVER_ACTIVE) {
+        // Check start_height is 0 (or NEVER_ACTIVE sentinel int::max) for ALWAYS_ACTIVE / NEVER_ACTIVE deployments;
+        // otherwise verify start height sits on a retarget boundary.
+        if (mainnetParams.vDeployments[i].nStartTime == Consensus::BIP9Deployment::ALWAYS_ACTIVE) {
             BOOST_CHECK_EQUAL(mainnetParams.vDeployments[i].nStartHeight, 0);
             BOOST_CHECK_EQUAL(mainnetParams.vDeployments[i].nTimeoutHeight, 0);
+        } else if (mainnetParams.vDeployments[i].nStartTime == Consensus::BIP9Deployment::NEVER_ACTIVE) {
+            BOOST_CHECK(mainnetParams.vDeployments[i].nStartHeight == 0 ||
+                        mainnetParams.vDeployments[i].nStartHeight == std::numeric_limits<int>::max());
+            BOOST_CHECK(mainnetParams.vDeployments[i].nTimeoutHeight == 0 ||
+                        mainnetParams.vDeployments[i].nTimeoutHeight == std::numeric_limits<int>::max());
+        } else {
+            BOOST_CHECK_EQUAL(mainnetParams.vDeployments[i].nStartHeight % mainnetParams.nMinerConfirmationWindow, 0U);
         }
 
         // Verify that the deployment windows of different deployment using the

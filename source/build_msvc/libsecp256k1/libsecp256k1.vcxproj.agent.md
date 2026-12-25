@@ -6,6 +6,7 @@ Builds secp256k1 cryptography for Windows signing and validation.
 
 ## Nu Risk
 
+- Compiles `src/secp256k1-zkp`, the only secp256k1 tree in this repository.
 - Cryptography source and compiler flag changes can affect consensus and wallet signing safety.
 
 ## Do Not Break

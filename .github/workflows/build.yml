@@ -1,0 +1,182 @@
+name: Build Defcoin
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: ubuntu-22.04
+    defaults:
+      run:
+        working-directory: source
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential libtool autotools-dev automake pkg-config \
+            bsdmainutils curl git nsis \
+            g++-mingw-w64-x86-64 mingw-w64-x86-64-dev
+
+      - name: Set MinGW to POSIX threading
+        run: |
+          sudo update-alternatives --set x86_64-w64-mingw32-g++ /usr/bin/x86_64-w64-mingw32-g++-posix
+          sudo update-alternatives --set x86_64-w64-mingw32-gcc /usr/bin/x86_64-w64-mingw32-gcc-posix
+
+      - name: Cache depends
+        uses: actions/cache@v4
+        with:
+          path: |
+            source/depends/built/x86_64-w64-mingw32
+            source/depends/sources
+          key: depends-mingw32-${{ hashFiles('source/depends/packages/*.mk') }}
+          restore-keys: |
+            depends-mingw32-
+
+      - name: Build depends
+        run: |
+          cd depends
+          make HOST=x86_64-w64-mingw32 -j$(nproc)
+
+      - name: Configure
+        run: |
+          ./autogen.sh
+          CONFIG_SITE=$PWD/depends/x86_64-w64-mingw32/share/config.site ./configure \
+            --prefix=/ \
+            --disable-bench \
+            --disable-gui-tests
+
+      - name: Build
+        run: make -j$(nproc)
+
+      - name: Package binaries
+        run: |
+          mkdir -p release
+          cp src/defcoind.exe release/
+          cp src/defcoin-cli.exe release/
+          cp src/defcoin-tx.exe release/
+          cp src/defcoin-wallet.exe release/
+          cp src/qt/defcoin-qt.exe release/
+          x86_64-w64-mingw32-strip release/*.exe
+          cp ../COPYING release/
+          cp ../README.md release/
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: defcoin-win64
+          path: source/release/
+          retention-days: 30
+
+  build-linux:
+    runs-on: ubuntu-22.04
+    defaults:
+      run:
+        working-directory: source
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential libtool autotools-dev automake pkg-config \
+            bsdmainutils curl git python3 \
+            libssl-dev libevent-dev libboost-all-dev \
+            libdb-dev libdb++-dev libsqlite3-dev \
+            libminiupnpc-dev libzmq3-dev libfmt-dev \
+            libqt5gui5 libqt5core5a libqt5dbus5 qttools5-dev qttools5-dev-tools \
+            libqrencode-dev
+
+      - name: Configure
+        run: |
+          ./autogen.sh
+          ./configure --with-incompatible-bdb
+
+      - name: Build
+        run: make -j$(nproc)
+
+      - name: Run tests
+        run: |
+          make check
+          python3 test/functional/test_runner.py feature_help.py rpc_help.py feature_versionbits_warning.py
+
+      - name: Package binaries
+        run: |
+          mkdir -p release
+          cp src/defcoind release/
+          cp src/defcoin-cli release/
+          cp src/defcoin-tx release/
+          cp src/defcoin-wallet release/
+          cp src/qt/defcoin-qt release/
+          strip release/defcoind release/defcoin-cli release/defcoin-tx release/defcoin-wallet release/defcoin-qt
+          cp ../COPYING release/
+          cp ../README.md release/
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: defcoin-linux-x64
+          path: source/release/
+          retention-days: 30
+
+  build-macos:
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: source
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Cache Homebrew
+        uses: actions/cache@v4
+        with:
+          path: ~/Library/Caches/Homebrew
+          key: brew-macos15-${{ hashFiles('.github/workflows/build.yml') }}
+          restore-keys: |
+            brew-macos15-
+
+      - name: Install dependencies
+        run: |
+          brew install automake libtool pkg-config miniupnpc openssl@3 libevent boost berkeley-db@5 sqlite fmt qt@5 qrencode
+
+      - name: Configure
+        run: |
+          ./autogen.sh
+          ./configure --with-gui=qt5 --with-incompatible-bdb \
+            --with-boost=$(brew --prefix boost) \
+            --with-miniupnpc=$(brew --prefix miniupnpc) \
+            PKG_CONFIG_PATH="$(brew --prefix openssl@3)/lib/pkgconfig:$(brew --prefix qt@5)/lib/pkgconfig" \
+            LDFLAGS="-L$(brew --prefix)/lib -L$(brew --prefix openssl@3)/lib -L$(brew --prefix berkeley-db@5)/lib" \
+            CPPFLAGS="-I$(brew --prefix)/include -I$(brew --prefix openssl@3)/include -I$(brew --prefix berkeley-db@5)/include"
+
+      - name: Build
+        run: make -j$(sysctl -n hw.ncpu)
+
+      - name: Package binaries
+        run: |
+          mkdir -p release
+          cp src/defcoind release/
+          cp src/defcoin-cli release/
+          cp src/defcoin-tx release/
+          cp src/defcoin-wallet release/
+          cp src/qt/defcoin-qt release/
+          strip release/defcoind release/defcoin-cli release/defcoin-tx release/defcoin-wallet release/defcoin-qt
+          cp ../COPYING release/
+          cp ../README.md release/
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: defcoin-macos-arm64
+          path: source/release/
+          retention-days: 30

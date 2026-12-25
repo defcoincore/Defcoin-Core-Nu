@@ -3,13 +3,6 @@
 
 *.exe
 *.pdb
-src/litecoin
-src/litecoind
-src/litecoin-cli
-src/litecoin-gui
-src/litecoin-node
-src/litecoin-tx
-src/litecoin-wallet
 src/defcoin
 src/defcoind
 src/defcoin-cli
@@ -19,8 +12,9 @@ src/defcoin-tx
 src/defcoin-wallet
 src/test/fuzz/*
 !src/test/fuzz/*.*
-src/test/test_litecoin
-src/qt/test/test_litecoin-qt
+src/test/test_defcoin
+src/qt/test/test_defcoin-qt
+libdefcoinconsensus.pc
 
 # autoreconf
 Makefile.in
@@ -69,19 +63,27 @@ src/qt/bitcoin-qt.includes
 .dirstamp
 .libs
 .vscode
+.vs/
 .*.swp
-*~
 *.*~*
 *.bak
 *.rej
 *.orig
 *.pyc
+**/__pycache__/
+.pytest_cache/
+.coverage
+.coverage.*
+.cache/
 *.o
 *.o-*
 *.a
 *.pb.cc
 *.pb.h
 *.dat
+*.pid
+*.seed
+*.walletbackup
 
 *.log
 *.trs
@@ -111,6 +113,12 @@ background.tiff*
 
 # Qt Creator
 Makefile.am.user
+
+# Local environments / secrets
+.env
+.env.*
+.venv/
+venv/
 
 # Unit-tests
 Makefile.test
@@ -156,7 +164,6 @@ test/.mypy_cache/
 
 /doc/doxygen/
 
-libbitcoinconsensus.pc
 contrib/devtools/split-debug.sh
 
 # Output from running db4 installation
@@ -168,3 +175,40 @@ db4/
 osx_volname
 dist/
 *.background.tiff
+
+# MSVC build artifacts
+build_msvc/vcpkg_installed/
+build_msvc/vcpkg_downloads/
+build_msvc/x64/
+build_msvc/x86/
+build_msvc/*.tlog/
+build_msvc/*.log
+build_msvc/*.pdb
+build_msvc/*.obj
+build_msvc/*.lib
+build_msvc/*.exe
+build_msvc/*.dll
+build_msvc/*.ilk
+build_msvc/*.exp
+build_msvc/*.idb
+build_msvc/*.ipdb
+build_msvc/*.iobj
+build_msvc/*.pch
+build_msvc/*.sdf
+build_msvc/*.opensdf
+build_msvc/*.suo
+build_msvc/*.user
+build_msvc/*.userosscache
+build_msvc/*.sln.docstates
+build_msvc/**/*.tlog/
+build_msvc/**/*.lastbuildstate
+build_msvc/**/*.recipe
+build_msvc/[Bb]in/
+build_msvc/[Dd]ebug/
+build_msvc/[Rr]elease/
+build_msvc/[Rr]eleases/
+build_msvc/[Oo]bj/
+build_msvc/[Ll]og/
+*.VC.db
+*.opendb
+ipch/

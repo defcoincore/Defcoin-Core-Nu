@@ -35,7 +35,7 @@ from test_framework.util import hex_str_to_bytes, assert_equal
 
 MIN_VERSION_SUPPORTED = 60001
 MY_VERSION = 70017  # past wtxid relay
-MY_SUBVERSION = b"/python-p2p-tester:0.0.3/"
+MY_SUBVERSION = b"/Defcoin-python-p2p-tester:0.0.3/"
 MY_RELAY = 1 # from version 70001 onwards, fRelay should be appended to version messages (BIP37)
 
 MAX_LOCATOR_SZ = 101
@@ -1929,7 +1929,10 @@ class msg_cfcheckpt:
 
 """------------MWEB------------"""
 
-import blake3 as BLAKE3
+try:
+    import blake3 as BLAKE3
+except ImportError:
+    BLAKE3 = None
 
 def hex_reverse(h):
     return "".join(reversed([h[i:i+2] for i in range(0, len(h), 2)]))
