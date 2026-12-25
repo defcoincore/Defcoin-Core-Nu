@@ -17,18 +17,21 @@ codebase.
 
 ## Active Community And Project Websites
 
+- **Defcoin.io (home page and faucet):** https://defcoin.io/
+  - Block explorer: https://explorer.defcoin.io/
+  - Network monitor: https://network.defcoin.io/
+  - Wiki: https://wiki.defcoin.io/
+  - Solo mining pool: https://pool.defcoin.io/
 - **DC903 Defcoin portal (explorer, P2Pool, history, tools):** https://defcoin.dc903.org/
 - **Defcoin.fun (DC206 / Black Lodge Research):** https://defcoin.fun/
 - **Defcoin.host (P2Pool hub):** https://defcoin.host/
 - **Reddit community:** https://www.reddit.com/r/defcoin/
 
 > **Offline / historical domains (verified inactive as of December 2026):**
-> `defcoin.io` / `www.defcoin.io` / `wiki.defcoin.io` / `pool.defcoin.io`
-> currently return `NXDOMAIN`; `defcoin.org` is parked; `defcoin-ng.org` web
-> hosting is unreachable (though `seed.defcoin-ng.org` DNS still resolves);
-> `defcoinstats.com` serves archival stats only. For consensus parameters such
-> as the 120-second target block spacing, `source/src/chainparams.cpp` in this
-> repository is authoritative.
+> `defcoin.org` is parked; `defcoin-ng.org` web hosting is unreachable (though
+> `seed.defcoin-ng.org` DNS still resolves); `defcoinstats.com` serves archival
+> stats only. For consensus parameters such as the 120-second target block
+> spacing, `source/src/chainparams.cpp` in this repository is authoritative.
 
 ## Mainnet DNS Seeds
 
@@ -68,7 +71,7 @@ not bundled) with the following verified community presets:
 | `pool.defcoin.fun` | UNOMP | `stratum+tcp://pool.defcoin.fun:3333` | https://pool.defcoin.fun/ |
 | `usb.defcoin.host:13371` | P2Pool | `stratum+tcp://135.148.43.188:13371` | https://defcoin.host/ |
 | `asic.defcoin.host:13372` | P2Pool | `stratum+tcp://135.148.43.189:13372` | https://defcoin.host/ |
-| Defcoin.io Solo Mining *(domain NXDOMAIN as of Dec 2026)* | Stratum | `stratum+tcp://pool.defcoin.io:4044` | — |
+| Defcoin.io Solo Mining | Stratum | `stratum+tcp://pool.defcoin.io:4044` | https://pool.defcoin.io/ |
 
 External Scrypt CPU miner referenced by Nu's Mining view:
 
