@@ -633,7 +633,7 @@ std::string SHA256AutoDetect()
 #endif
 #endif
 
-#if defined(ENABLE_ARM_SHANI)
+#if defined(ENABLE_ARM_SHANI) && !defined(BUILD_BITCOIN_INTERNAL)
     Transform = sha256_arm_shani::Transform;
     TransformD64 = TransformD64Wrapper<sha256_arm_shani::Transform>;
     TransformD64_2way = sha256d64_arm_shani::Transform_2way;
