@@ -29,7 +29,17 @@ void
 PBKDF2_SHA256(const uint8_t *passwd, size_t passwdlen, const uint8_t *salt,
     size_t saltlen, uint64_t c, uint8_t *buf, size_t dkLen);
 
-#if defined(__APPLE__) || defined(__FreeBSD__)
+// FreeBSD declares these helpers in <sys/endian.h>, and so do Apple SDKs from
+// macOS 26 on. Older Apple SDKs do not ship that header.
+#if defined(__FreeBSD__)
+#define SCRYPT_USE_SYS_ENDIAN 1
+#elif defined(__APPLE__) && defined(__has_include)
+#if __has_include(<sys/endian.h>)
+#define SCRYPT_USE_SYS_ENDIAN 1
+#endif
+#endif
+
+#if defined(SCRYPT_USE_SYS_ENDIAN)
 #include <sys/endian.h>
 #else
 static inline uint32_t le32dec(const void *pp)
