@@ -119,8 +119,11 @@ QString peerUniqueBaseKey(const CNodeStats& stats)
 QString seedDomainForAddress(const CAddress& address)
 {
     const QString ip = QString::fromStdString(address.ToStringIP());
-    if (ip == QLatin1String("66.42.91.225")) return QStringLiteral("seed.defcoin.io");
-    if (ip == QLatin1String("73.52.182.204")) return QStringLiteral("seed2.defcoin.io");
+    // Classic Qt uses a display snapshot. Nu resolves these names at runtime.
+    if (ip == QLatin1String("23.155.40.115")) return QStringLiteral("seed.defcoin.io");
+    if (ip == QLatin1String("66.42.91.225") || ip == QLatin1String("73.52.182.204")) {
+        return QStringLiteral("seed.defcoin.mikej.tech");
+    }
     if (ip == QLatin1String("50.116.19.40")) return QStringLiteral("defcoin.dc903.org");
     return QString();
 }

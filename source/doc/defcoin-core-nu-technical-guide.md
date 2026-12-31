@@ -162,13 +162,34 @@ Other local networks:
 | Testnet | `31337` | `19332` |
 | Regtest | `19444` | `19443` |
 
-Mainnet DNS seeds:
+Mainnet DNS seeds use the default P2P port `1337`.
 
 - `seed.defcoin.io`
 - `seed.defcoin.mikej.tech`
-- `seed.defcoin.dc903.org:10332`
-- `seed.defcoincore.org`
-- `seed.defcoin-ng.org`
+- `seed.defcoin.dc903.org`
+
+Core first queries the `x1.` service prefix for full-network peers. If the
+lookup returns no addresses, Core queries the seed hostname directly. Nu also
+passes `defcoin.dc903.org` as a direct node for peer discovery.
+
+When DNS and saved peers provide too few connections, Core can use two
+fixed mainnet endpoints.
+
+- `50.116.19.40:1337` is one of the addresses returned by `seed.defcoin.mikej.tech`.
+- `23.155.40.115:1337` serves both `seed.defcoin.io` and `x1.seed.defcoin.io`.
+
+Both endpoints completed a Defcoin handshake on 31 December 2026. Two other
+addresses from the MikeJ seed, `66.42.91.225` and `73.52.182.204`, timed out
+on TCP 1337. Core can still discover them through DNS.
+
+On 31 December 2026, Google Public DNS and Cloudflare returned IPv4 addresses
+for all three seeds. The service lookup `x1.seed.defcoin.io` is a CNAME for
+`seed.defcoin.io`. Both resolvers returned `NXDOMAIN` for `seed.defcoincore.org`.
+
+The Core and Nu seed lists exclude `seed.defcoin-ng.org`. None of the 13
+IPv4 addresses it returned completed a Defcoin handshake on TCP 1337 during
+the same check. Eleven connections timed out, one was refused and one
+accepted TCP connections without reporting a Defcoin version.
 
 macOS bundle and helper identifiers use the `org.defcoincore` namespace, for
 example:
@@ -421,7 +442,7 @@ Before publishing:
 - public docs do not contain private paths, credentials, old release labels,
   local machine details, personal handles, old reverse-DNS identifiers, or
   unshipped feature promises;
-- seed lists include the five mainnet seed hosts above;
+- the Core and Nu seed lists include the three mainnet DNS seeds above;
 - bundle metadata uses `org.defcoincore`;
 - `getnetworkinfo` reports a Defcoin User-Agent beginning with
   `/DefcoinCoreNu:26.5.5w/`;
