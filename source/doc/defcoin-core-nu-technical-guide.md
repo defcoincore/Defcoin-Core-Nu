@@ -173,7 +173,7 @@ lookup returns no addresses, Core queries the seed hostname directly. Nu also
 passes `defcoin.dc903.org` as a direct node for peer discovery.
 
 When DNS and saved peers provide too few connections, Core can use four
-fixed mainnet endpoints. The fourth, `23.155.40.114:1337`, is the node
+fixed mainnet endpoints. The fourth, `23.155.40.115:1337`, is the node
 served by both `seed.defcoin.io` and its `x1.` alias.
 
 On 31 December 2026, Google Public DNS and Cloudflare returned IPv4 addresses
