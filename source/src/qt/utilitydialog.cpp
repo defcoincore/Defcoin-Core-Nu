@@ -33,6 +33,7 @@
 #include <QPolygonF>
 #include <QPushButton>
 #include <QRegExp>
+#include <QStringList>
 #include <QTextCursor>
 #include <QTextDocument>
 #include <QTextTable>
@@ -71,23 +72,18 @@ HelpMessageDialog::HelpMessageDialog(QWidget *parent, Mode mode) :
         licenseInfoHTML.replace(uri, "<a href=\"\\1\">\\1</a>");
         // Replace newlines with HTML breaks
         licenseInfoHTML.replace("\n", "<br>");
+        const QStringList mainnetSeeds{
+            QStringLiteral("seed.defcoin.io"),
+            QStringLiteral("seed.defcoin.mikej.tech"),
+            QStringLiteral("seed.defcoin.dc903.org"),
+        };
         const QString seedInfoHTML =
-            "<br><b>" + tr("Mainnet seed addresses") + "</b><br>"
-            "seed.defcoin.io<br>"
-            "seed.defcoin.mikej.tech<br>"
-            "seed.defcoin.dc903.org<br>"
-            "seed.defcoincore.org<br>"
-            "seed.defcoin-ng.org";
+            "<br><b>" + tr("Mainnet seed addresses") + "</b><br>" + mainnetSeeds.join("<br>");
 
         ui->aboutMessage->setTextFormat(Qt::RichText);
         ui->scrollArea->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
         text = version + "\n" + codename + "\n" + QString::fromStdString(FormatParagraph(licenseInfo)) +
-               "\nMainnet seed addresses:\n"
-               "seed.defcoin.io\n"
-               "seed.defcoin.mikej.tech\n"
-               "seed.defcoin.dc903.org\n"
-               "seed.defcoincore.org\n"
-               "seed.defcoin-ng.org";
+               "\nMainnet seed addresses:\n" + mainnetSeeds.join('\n');
         ui->aboutMessage->setText(version + "<br>" + codename + "<br><br>" + licenseInfoHTML + seedInfoHTML);
         ui->aboutMessage->setWordWrap(true);
         ui->helpMessage->setVisible(false);

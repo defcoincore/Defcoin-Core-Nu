@@ -125,10 +125,12 @@ Main C++ bridge between the Nu QML frontend and the Defcoin backend. Owns RPC or
   resolution and duplicate addresses. If `seed.defcoin.mikej.tech` and another
   configured name resolve to the same address, show the non-mikej configured
   name first because the mikej seed is the broad fallback source.
-- Nu's default launch seed list uses `defcoin.dc903.org` and
-  `seed.defcoin.dc903.org` on the Defcoin default Core P2P port `1337`.
-  Server-side `10332` is a compatibility listener for older builds, not the
-  forward default for new Nu launch arguments.
+- Resolve `seed.defcoin.io` and `seed.defcoin.mikej.tech` through DNS for peer
+  labels. A fixed alias for either name would override fresh DNS results.
+- Nu uses `configuredSeedDomains()` for both managed backend seed arguments and
+  DNS attribution. Keep its three DNS seeds aligned with `chainparams.cpp` and
+  retain the direct node `defcoin.dc903.org`. All four use the default P2P port
+  `1337`. The `10332` listener serves older builds.
 - The scheduled Defcoin-only magic-byte switch is August 1, 2026. Settings may
   migrate the older July 1 key, but runtime enforcement and user-facing labels
   must use the August date.

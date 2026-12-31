@@ -162,13 +162,25 @@ Other local networks:
 | Testnet | `31337` | `19332` |
 | Regtest | `19444` | `19443` |
 
-Mainnet DNS seeds:
+Mainnet DNS seeds use the default P2P port `1337`.
 
 - `seed.defcoin.io`
 - `seed.defcoin.mikej.tech`
-- `seed.defcoin.dc903.org:10332`
-- `seed.defcoincore.org`
-- `seed.defcoin-ng.org`
+- `seed.defcoin.dc903.org`
+
+Core first queries the `x1.` service prefix for full-network peers. If the
+lookup returns no addresses, Core queries the seed hostname directly. Nu also
+passes `defcoin.dc903.org` as a direct node for peer discovery.
+
+On 31 December 2026, Google Public DNS and Cloudflare returned IPv4 addresses
+for all three seeds. The service lookup `x1.seed.defcoin.io` is a CNAME for
+`seed.defcoin.io`. Both resolvers returned `NXDOMAIN` for `seed.defcoincore.org`.
+
+The Core and Nu seed lists exclude `seed.defcoin-ng.org`. Its DNS returned
+13 IPv4 addresses, but none appeared in the Defcoin Network Monitor or the
+DC903 explorer's peer list during the review. Those lists cover only the
+peers each monitor saw. The review did not test direct connections to those
+addresses.
 
 macOS bundle and helper identifiers use the `org.defcoincore` namespace, for
 example:
@@ -421,7 +433,7 @@ Before publishing:
 - public docs do not contain private paths, credentials, old release labels,
   local machine details, personal handles, old reverse-DNS identifiers, or
   unshipped feature promises;
-- seed lists include the five mainnet seed hosts above;
+- the Core and Nu seed lists include the three mainnet DNS seeds above;
 - bundle metadata uses `org.defcoincore`;
 - `getnetworkinfo` reports a Defcoin User-Agent beginning with
   `/DefcoinCoreNu:26.5.5w/`;

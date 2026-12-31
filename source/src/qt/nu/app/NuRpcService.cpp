@@ -2416,15 +2416,12 @@ QStringList configuredSeedDomains()
     return {QStringLiteral("seed.defcoin.io"),
             QStringLiteral("defcoin.dc903.org"),
             QStringLiteral("seed.defcoin.dc903.org"),
-            QStringLiteral("seed.defcoincore.org"),
-            QStringLiteral("seed.defcoin-ng.org"),
             QStringLiteral("seed.defcoin.mikej.tech")};
 }
 
 QHash<QString, QString> configuredSeedAddressAliases()
 {
     QHash<QString, QString> aliases;
-    aliases.insert(QStringLiteral("66.42.91.225"), QStringLiteral("defcoin.io"));
     aliases.insert(QStringLiteral("135.148.43.188"), QStringLiteral("defcoin.host"));
     aliases.insert(QStringLiteral("135.148.43.189"), QStringLiteral("defcoin.host"));
     aliases.insert(QStringLiteral("50.116.19.40"), QStringLiteral("defcoin.dc903.org"));
@@ -4309,9 +4306,9 @@ bool NuRpcService::ensureBackendStarted()
                            "avoiding the Local Network permission prompt on first launch."));
     }
 
-    args << QStringLiteral("-seednode=seed.defcoin.io") << QStringLiteral("-seednode=defcoin.dc903.org")
-         << QStringLiteral("-seednode=seed.defcoin.dc903.org") << QStringLiteral("-seednode=seed.defcoincore.org")
-         << QStringLiteral("-seednode=seed.defcoin-ng.org") << QStringLiteral("-seednode=seed.defcoin.mikej.tech");
+    for (const QString& domain : configuredSeedDomains()) {
+        args << QStringLiteral("-seednode=") + domain;
+    }
 
     if (m_backend_process == nullptr) {
         m_backend_process = new QProcess(this);

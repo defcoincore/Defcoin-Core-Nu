@@ -6687,7 +6687,7 @@ int RPCConsole::peerColumnDefaultWidth(int column) const
         break;
     case PeerTableModel::Port: samples << QStringLiteral("65535") << QStringLiteral("10332"); break;
     case PeerTableModel::Fqdn: samples << QStringLiteral("66.42.91.225.vultrusercontent.com") << QStringLiteral("c-73-52-182-204.hsd1.ut.comcast.net") << QStringLiteral("[NA: LAN]"); break;
-    case PeerTableModel::CustomHostname: samples << QStringLiteral("seed.defcoin.io") << QStringLiteral("workstation.local") << QStringLiteral("desktop.local"); break;
+    case PeerTableModel::CustomHostname: samples << QStringLiteral("seed.defcoin.mikej.tech") << QStringLiteral("workstation.local") << QStringLiteral("desktop.local"); break;
     case PeerTableModel::Version: samples << QStringLiteral("70017"); break;
     case PeerTableModel::Services: samples << QStringLiteral("N B W CF"); break;
     case PeerTableModel::AvgPing:
